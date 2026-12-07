@@ -46,7 +46,7 @@ These are some of the functions available in the package right now but its expan
 ## Example
 
 ```typ
-#import "@local/circuit-utils:0.1.0": *
+#import "@preview/circuit-utils:0.1.0": *
 
 #show: circuit-docment.with("Test", "Magnus Sörensen")
 

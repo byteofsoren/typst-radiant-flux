@@ -51,8 +51,8 @@
   i: [A],
   a: [A],
   amp: [A],
-  c: [F],
-  f: [F],
+  c: [C$degree$],
+  f: [F$degree$],
   farad: [F],
   l: [H],
   h: [H],
@@ -167,5 +167,3 @@
     qty(closest-mant * calc.pow(10, exp), "R")
   }
 }
-
-

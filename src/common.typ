@@ -3,13 +3,13 @@
 #show link: underline
 
 // How to use:
-// #show: mydocument.with("Bambulabs H2D TPU printing guidelines")
-#let circuit-docment(
+// #show: flux-title.with("Bambulabs H2D TPU printing guidelines")
+#let flux-title(
   title,
   author,
   subtitle: "",
-  title_size: 2.8em,
-  subtitle_size: 1.8em,
+  title-size: 2.8em,
+  subtitle-size: 1.8em,
   body,
 ) = {
   show link: set text(fill: blue)
@@ -24,10 +24,10 @@
   )
 
   align(center)[
-    #text(size: title_size, weight: "bold")[#title]
+    #text(size: title-size, weight: "bold")[#title]
     #if subtitle != "" [
       \ \
-      #text(size: subtitle_size)[#subtitle]
+      #text(size: subtitle-size)[#subtitle]
     ]
 
     #v(0.5em)
@@ -63,4 +63,3 @@
   )
 }
 #let round(x, digits: 2) = calc.round(x, digits: digits)
-

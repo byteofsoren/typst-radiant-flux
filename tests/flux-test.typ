@@ -1,6 +1,6 @@
-#import "@local/circuit-utils:0.1.0": *
+#import "@local/radiant-flux:0.1.0": *
 
-#show: circuit-docment.with("Test", "Magnus Sörensen")
+#show: flux-title.with("Test", "Magnus Sörensen")
 
 = Test
 my test page
@@ -19,7 +19,7 @@ $
 $
 Thus:
 $
-  V_("out") = #round(Uut)
+  V_("out") = #format(Uut, "v")
 $
 
 = Resistor
@@ -47,7 +47,10 @@ Assuming a PCB trace with the following shape:
 Thus under those conditions the trace resistance is #format(trace_resistance, "r")
 
 
-
+#let test = PCBtrace-width(65, 20, 3, 5)
+#test.text-body
+//
+Trace with #round(test.trace-with) mm has the resistance of #format(test.trace-resistance, "r") that gives the total temperature of #format(test.trace-temp, "c")
 
 
 
