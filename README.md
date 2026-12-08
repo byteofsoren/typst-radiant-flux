@@ -1,4 +1,6 @@
-# circuit-utils
+# Typst package radiant-flux
+
+[GitHub byteofsoren/typst-radiant-flux.](https://github.com/byteofsoren/typst-radiant-flux)
 
 This package contains several helper functions that I use every day as an electronics engineer.
 Helpers for electronics design, PCB work, resistors, unit conversion, and related calculations in Typst.
@@ -21,9 +23,15 @@ These are some of the functions available in the package right now but its expan
 | `#viaaria(D, t)` | This function calculates the aria of the via  |
 |  | dependent on the plating D is diameter, t is the plating  |
 |  | usually 20um for class 2 via.  |
-| `#PCBtraceresistance(Length_cm, Width_cm, Height_cm)` | Caclulates   |
 |  | the expected  resistance for a copper |
 |  |  foil pcb trace. |
+| `#PCBtraceresistance(Length_cm, Width_cm, Height_cm)` | Caclulates  |
+| `#PCBtrace-with(current, dT, thikness-oz, lingth-cm)` | This function caclulates the needed trace with |
+| ` ambient-temp: 25, ` | by the given parameters like current, change in temperature, thickness of the |
+| ` trace-type: 'external', ` |  copper and if the copper is external or internal. |
+| ` via-mm: 0.5, ` |  |
+| `signal-in-name: $V_("in")$,` |  |
+| `signal-out-name: $V_("out")$),` |  |
 | `#Currentvia(k, dT, A)` | Max current a via can take  |
 | `#miltomm(mil)` | Mils to mm. |
 | `#mil2tomm2(mil2)` | Mils square to milimeter square.  |
@@ -40,7 +48,6 @@ These are some of the functions available in the package right now but its expan
 | `url_lable,` |  |
 | `subtitle,` |  |
 | `subtitle_size: 1.8em)` |  Shows a you tube headder with qr code. |
-| ` ` |  |
 | ` ` |  |
 
 ## Example
