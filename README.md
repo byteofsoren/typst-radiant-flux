@@ -101,4 +101,10 @@ Assuming a PCB trace with the following shape:
 
 Thus under those conditions the trace resistance is #format(trace_resistance, "r")
 
+Calculate the min trace with and the trace resistance for a trace that has 65A, 20C, 3oz and 5 cm long copper trace.
+#let test = PCBtrace-width(65, 20, 3, 5)
+#test.text-body
+Trace with #round(test.trace-with) mm has the resistance of #format(test.trace-resistance, "r") that gives the total temperature of #format(test.trace-temp, "c")
+
+
 // example usage here
