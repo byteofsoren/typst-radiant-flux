@@ -15,7 +15,7 @@ These are some of the functions available in the package right now but its expan
 | `#E(base, R)` | Finds the closest Ebase resistor in a particualar resistor |
 | `#Ebase` | Contains the bases for the `#E(base, R)` function. |
 | `#round(x, digits: 2)` | Rounds down to closest digit. |
-| `#circuit-document(title, author, ...)` | Used to make the title header. |
+| `#flux-title(title, author, ...)` | Used to make the title header. |
 | `#columnfigure(data, caption: [])` | Showing images side by side |
 |  |  side can be an hassle in typst |
 | | Data is a list of images |
@@ -41,7 +41,7 @@ These are some of the functions available in the package right now but its expan
 | `#Oztoum(Oz)` |  |
 | `Oztomm(Oz)` |  |
 | `Oztocm(OZ)` |  |
-| `#youtube(` |  |
+| `#youtube-title(` |  |
 | `title,` |  |
 | `channel_name,` |  |
 | `url,` |  |
@@ -53,9 +53,9 @@ These are some of the functions available in the package right now but its expan
 ## Example
 
 ```typ
-#import "@preview/circuit-utils:0.1.0": *
+#import "@preview/radiant-flux:0.1.0": *
 
-#show: circuit-docment.with("Test", "Magnus Sörensen")
+#show: flux-title.with("Test", "Magnus Sörensen")
 
 = Test
 my test page
