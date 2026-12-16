@@ -24,7 +24,7 @@ $
 
 = Resistor
 #let Rold = 234.126
-#let Rnew = E(Ebase.E24, Rold)
+#let Rnew = round-to-e(e-base.E24, Rold)
 #assert(Rnew.value == 240, message: "Rvalue was not calculated correctly at E24")
 Find the resistor in the E24 range that fits the value #format(Rold, "R") programmatically by using the function #Rnew.display
 
@@ -34,14 +34,14 @@ Find the resistor in the E24 range that fits the value #format(Rold, "R") progra
 #let trace_width = 40
 #let trace_length = 70
 #let trace_height_oz = 3
-#let trace_height = Oztocm(trace_height_oz)
-#let trace_resistance = PCBtraceresistance(mmtocm(trace_length), mmtocm(trace_width), trace_height)
+#let trace_height = oz-to-cm(trace_height_oz)
+#let trace_resistance = PCBtraceresistance(mm-to-cm(trace_length), mm-to-cm(trace_width), trace_height)
 Using ipc-clearance function for #format(voltage, "v") gives a clearance table like this:
 #clerance
 
 Assuming a PCB trace with the following shape:
-/ Trace width: #mmtocm(trace_width)CM
-/ Trace length: #mmtocm(trace_length)CM
+/ Trace width: #mm-to-cm(trace_width)CM
+/ Trace length: #mm-to-cm(trace_length)CM
 / Trace Height: #trace_height_oz Oz in cm  #trace_height CM
 
 Thus under those conditions the trace resistance is #format(trace_resistance, "r")
@@ -49,10 +49,5 @@ Thus under those conditions the trace resistance is #format(trace_resistance, "r
 
 #let test = PCBtrace-width(65, 20, 3, 5)
 #test.text-body
-//
+
 Trace with #round(test.trace-with) mm has the resistance of #format(test.trace-resistance, "r") that gives the total temperature of #format(test.trace-temp, "c")
-
-
-
-
-
