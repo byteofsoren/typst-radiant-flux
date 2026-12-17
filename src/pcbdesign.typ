@@ -77,7 +77,25 @@
 #let viaaria(d, t) = calc.pi * d * t
 
 // To calculate what current a via can take use the IPC-2221 standard to
-#let Currentvia(k, dt, a-mil2) = k * calc.pow(dt, 0.44) * calc.pow(a-mil2, 0.725)
+// Arguments:
+// via-type: String ether "external" or buried.
+// via-dt: Change in temperature
+// via-aria-mm: Is the diameter of the drill hole.
+//
+// via-type affects the k value dependent if the via is buried or exposed.
+// k = 0.048 for Through-Hole Vias (surface-exposed)
+// k = 0.024 for Buried / Blind Vias (fully embedded)
+#let current-rating-for-via(via-type, via-dt, via-diam-mm) = {
+  let via-aria-mm = calc.pi * calc.pow(via-diam-mm / 2, 2)
+  let via-aria-mil2 = mm2-to-mil2(via-aria-mm)
+  let via-is-external = (via-type == "exposed" or via-type == "e")
+  let c = 0.725
+  let k = 0.024
+  if via-is-external {
+    k = 0.048
+  }
+  return k * calc.pow(via-dt, k) * calc.pow(via-aria-mil2, c)
+}
 
 
 // Given the parameters it trace-with function calculates the trace width.

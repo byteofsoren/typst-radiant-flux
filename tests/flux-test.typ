@@ -46,8 +46,15 @@ Assuming a PCB trace with the following shape:
 
 Thus under those conditions the trace resistance is #format(trace_resistance, "r")
 
+= Current rating for via
+#let via-type = "exposed"
+#let temperature-change = 30
+#let via-diam-mm = 2
+#let via = current-rating-for-via(via-type, temperature-change, via-diam-mm)
+Assuming we have a #via-type via and we except an temperature change of #format(temperature-change, "c") and
+a via of size #via-diam-mm mm then the via could support up to #round(via) Ampere.
 
-test 1
+
 #let test = pcb-trace-width(65, 20, 3, 5)
 #test.text-body
 
